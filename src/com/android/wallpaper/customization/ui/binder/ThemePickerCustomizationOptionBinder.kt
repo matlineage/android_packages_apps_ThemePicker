@@ -225,6 +225,23 @@ constructor(private val defaultCustomizationOptionsBinder: DefaultCustomizationO
             navigateToMoreLockScreenSettingsActivity.invoke()
         }
 
+        val optionFont: View =
+            homeScreenCustomizationOptionEntries
+                .first { it.first == ThemePickerHomeCustomizationOption.FONT }
+                .second
+        optionFont.setOnClickListener {
+            val intent = Intent().setClassName(
+                "org.lineageos.lineageparts",
+                "org.lineageos.lineageparts.PartsActivity"
+            )
+            intent.putExtra(":settings:show_fragment", "org.lineageos.lineageparts.style.FontSettings")
+            try {
+                view.context.startActivity(intent)
+            } catch (e: Exception) {
+                Toast.makeText(view.context, R.string.preview_name_font, Toast.LENGTH_SHORT).show()
+            }
+        }
+
         var optionPackThemeIconHome: ImageView? = null
         var optionPackThemeIconLock: ImageView? = null
         var optionPackThemeIconHomeDefault: ImageView? = null
